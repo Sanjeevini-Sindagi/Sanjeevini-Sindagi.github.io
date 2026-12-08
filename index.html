@@ -1,0 +1,1111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sanjeevini Sindagi | Personal Portfolio</title>
+
+    <meta name="description"
+        content="Personal portfolio of Sanjeevini Sindagi, B.Tech Computer Science student at REVA University and aspiring Cybersecurity Architect.">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --background: #080f1e;
+            --secondary: #101b30;
+            --card: #13223a;
+            --cyan: #00d9ff;
+            --white: #ffffff;
+            --text: #b8c5d8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--background);
+            color: var(--white);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--cyan);
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(8, 15, 30, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 217, 255, 0.15);
+        }
+
+        nav {
+            width: 85%;
+            max-width: 1200px;
+            margin: auto;
+            height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--cyan);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--cyan);
+            background: none;
+            border: none;
+        }
+
+        /* HOME */
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 80% 40%,
+                rgba(0, 217, 255, 0.10), transparent 35%);
+        }
+
+        .home-content {
+            max-width: 800px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .home-content h3 {
+            color: var(--cyan);
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .home-content h1 {
+            font-size: clamp(40px, 6vw, 70px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .home-content h2 {
+            font-size: clamp(22px, 3vw, 32px);
+            color: var(--cyan);
+            margin-bottom: 20px;
+        }
+
+        .home-content p {
+            color: var(--text);
+            font-size: 17px;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--cyan);
+            color: #07111e;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+            border: 2px solid var(--cyan);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--cyan);
+            transform: translateY(-4px);
+        }
+
+        .btn-outline {
+            margin-left: 12px;
+            background: transparent;
+            color: var(--cyan);
+        }
+
+        .btn-outline:hover {
+            background: var(--cyan);
+            color: #07111e;
+        }
+
+        /* ABOUT */
+
+        #about {
+            background: var(--secondary);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text);
+            margin-bottom: 18px;
+            font-size: 16px;
+        }
+
+        .about-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .detail-box {
+            background: var(--card);
+            padding: 22px;
+            border-radius: 10px;
+            border-left: 3px solid var(--cyan);
+            transition: 0.3s;
+        }
+
+        .detail-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .detail-box h3 {
+            color: var(--cyan);
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .detail-box p {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* PROJECTS */
+
+        #projects {
+            background: var(--background);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 217, 255, 0.15);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--cyan);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.1);
+        }
+
+        .project-icon {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            color: var(--cyan);
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .project-type {
+            display: inline-block;
+            color: var(--cyan);
+            background: rgba(0, 217, 255, 0.08);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        .project-card p {
+            color: var(--text);
+            font-size: 15px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .project-link {
+            color: var(--cyan);
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* SKILLS */
+
+        #skills {
+            background: var(--secondary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 217, 255, 0.12);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            background: #18314d;
+            border-color: var(--cyan);
+            transform: translateY(-7px);
+        }
+
+        .skill-card h3 {
+            font-size: 17px;
+            color: var(--white);
+        }
+
+        .skill-icon {
+            font-size: 30px;
+            color: var(--cyan);
+            margin-bottom: 10px;
+        }
+
+        /* CAREER GOALS */
+
+        #goals {
+            background: var(--background);
+        }
+
+        .goal-box {
+            max-width: 850px;
+            margin: auto;
+            background: var(--card);
+            padding: 45px;
+            border-radius: 12px;
+            border-left: 4px solid var(--cyan);
+        }
+
+        .goal-box h3 {
+            color: var(--cyan);
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .goal-box p {
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        /* IMPROVED CONTACT SECTION */
+
+        #contact {
+            background: var(--secondary);
+        }
+
+        .contact-content {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact-intro {
+            color: var(--text);
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto 35px;
+        }
+
+        .contact-card {
+            background: var(--card);
+            padding: 40px;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.08);
+        }
+
+        .github-icon {
+            font-size: 45px;
+            color: var(--cyan);
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            font-size: 23px;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        .github-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border: 2px solid var(--cyan);
+            border-radius: 6px;
+            color: var(--cyan);
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .github-btn:hover {
+            background: var(--cyan);
+            color: #07111e;
+            transform: translateY(-3px);
+        }
+
+        .github-username {
+            display: block;
+            color: var(--text);
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #050a13;
+            text-align: center;
+            padding: 25px;
+            color: var(--text);
+            border-top: 1px solid rgba(0, 217, 255, 0.15);
+        }
+
+        footer span {
+            color: var(--cyan);
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .container,
+            nav {
+                width: 90%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: #101b30;
+                flex-direction: column;
+                text-align: center;
+                gap: 0;
+                display: none;
+                padding: 15px 0;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px;
+            }
+
+            .home-content h1 {
+                font-size: 42px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-details {
+                grid-template-columns: 1fr;
+            }
+
+            .goal-box {
+                padding: 25px;
+            }
+
+            .contact-card {
+                padding: 30px 20px;
+            }
+
+            .btn {
+                margin-bottom: 12px;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+
+            section {
+                padding: 75px 0;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <nav>
+
+            <a href="#home" class="logo">SS.</a>
+
+            <button class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#goals">Career Goals</a></li>
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- HOME SECTION -->
+
+    <section id="home">
+
+        <div class="container">
+
+            <div class="home-content">
+
+                <h3>Hello, Welcome to My Portfolio!</h3>
+
+                <h1>Sanjeevini Sindagi</h1>
+
+                <h2>Aspiring Cybersecurity Architect</h2>
+
+                <p>
+                    I am a third-semester Computer Science and Engineering
+                    student at REVA University, passionate about programming,
+                    technology and cybersecurity.
+
+                    Welcome to my personal portfolio, where I showcase
+                    my academic journey, projects, technical skills
+                    and career aspirations.
+                </p>
+
+                <a href="#projects" class="btn">
+                    Explore My Projects
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                About <span>Me</span>
+            </h2>
+
+            <div class="about-content">
+
+                <div class="about-text">
+
+                    <p>
+                        I am Sanjeevini Sindagi, a B.Tech Computer Science
+                        and Engineering student currently pursuing my
+                        third semester at REVA University.
+                    </p>
+
+                    <p>
+                        I have an interest in programming, technology
+                        and cybersecurity. I enjoy learning programming
+                        languages, exploring new technologies and
+                        understanding how computer systems work.
+                    </p>
+
+                    <p>
+                        Through academic activities and practical
+                        programming exercises, I am continuously
+                        developing my technical knowledge, problem-solving
+                        abilities and programming skills.
+                    </p>
+
+                    <p>
+                        My long-term ambition is to become a Cybersecurity
+                        Architect and contribute to building secure
+                        and reliable digital systems.
+                    </p>
+
+                </div>
+
+                <div class="about-details">
+
+                    <div class="detail-box">
+                        <h3>Name</h3>
+                        <p>Sanjeevini Sindagi</p>
+                    </div>
+
+                    <div class="detail-box">
+                        <h3>Course</h3>
+                        <p>B.Tech CSE</p>
+                    </div>
+
+                    <div class="detail-box">
+                        <h3>Semester</h3>
+                        <p>3rd Semester</p>
+                    </div>
+
+                    <div class="detail-box">
+                        <h3>University</h3>
+                        <p>REVA University</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS SECTION -->
+
+    <section id="projects">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                My <span>Projects</span>
+            </h2>
+
+            <div class="project-grid">
+
+                <div class="project-card reveal">
+
+                    <div class="project-icon">💻</div>
+
+                    <h3>Hello World GitHub Repository</h3>
+
+                    <span class="project-type">
+                        Programming & Version Control
+                    </span>
+
+                    <p>
+                        My first programming repository, created while
+                        learning C programming and GitHub. This activity
+                        introduced me to repository creation, basic
+                        programming and version control fundamentals.
+                    </p>
+
+                    <a href="https://github.com/Sanjeevini-Sindagi/R25EF243"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View GitHub Repository ↗
+
+                    </a>
+
+                </div>
+
+                <div class="project-card reveal">
+
+                    <div class="project-icon">🤝</div>
+
+                    <h3>GitLens and Live Share</h3>
+
+                    <span class="project-type">
+                        Collaborative Learning Activity
+                    </span>
+
+                    <p>
+                        An academic learning activity focused on
+                        collaborative programming and version control.
+                        Explored GitLens to understand code history
+                        and Visual Studio Code Live Share to
+                        collaborate with a fellow student on
+                        programming tasks.
+                    </p>
+
+                    <a href="https://github.com/Sanjeevini-Sindagi/R25EF243"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View Main GitHub Repository ↗
+
+                    </a>
+
+                </div>
+
+                <div class="project-card reveal">
+
+                    <div class="project-icon">🐍</div>
+
+                    <h3>LeetCode Solutions</h3>
+
+                    <span class="project-type">
+                        Python & Data Structures
+                    </span>
+
+                    <p>
+                        A collection of Python solutions developed
+                        through coding practice. Covers arrays,
+                        strings, basic algorithms, stacks and
+                        linked lists, helping strengthen programming
+                        fundamentals and problem-solving skills.
+                    </p>
+
+                    <a href="https://github.com/Sanjeevini-Sindagi/leetcode-solutions"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+
+                        View LeetCode Repository ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS SECTION -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Technical <span>Skills</span>
+            </h2>
+
+            <div class="skills-grid">
+
+                <div class="skill-card reveal">
+                    <div class="skill-icon">C</div>
+                    <h3>C Programming</h3>
+                </div>
+
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Python</h3>
+                </div>
+
+                <div class="skill-card reveal">
+                    <div class="skill-icon">☕</div>
+                    <h3>Java</h3>
+                </div>
+
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🌐</div>
+                    <h3>HTML</h3>
+                </div>
+
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🎨</div>
+                    <h3>CSS</h3>
+                </div>
+
+                <div class="skill-card reveal">
+                    <div class="skill-icon">📚</div>
+                    <h3>Data Structures</h3>
+                </div>
+
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🔗</div>
+                    <h3>Git & GitHub</h3>
+                </div>
+
+                <div class="skill-card reveal">
+                    <div class="skill-icon">🧠</div>
+                    <h3>Problem Solving</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CAREER GOALS SECTION -->
+
+    <section id="goals">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Career <span>Goals</span>
+            </h2>
+
+            <div class="goal-box reveal">
+
+                <h3>Aspiring Cybersecurity Architect</h3>
+
+                <p>
+                    My career ambition is to become a Cybersecurity
+                    Architect and develop the knowledge and skills
+                    required to protect digital systems and information.
+                </p>
+
+                <p>
+                    I am particularly interested in cybersecurity,
+                    network security and understanding how security
+                    technologies help protect computer networks,
+                    applications and digital infrastructure.
+                </p>
+
+                <p>
+                    I aim to strengthen my programming fundamentals,
+                    explore cybersecurity concepts, improve my
+                    technical problem-solving abilities and
+                    continuously learn about emerging technologies.
+                </p>
+
+                <p>
+                    My goal is to build a strong foundation in
+                    computer science and gradually develop the
+                    expertise required for a career in cybersecurity.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- UPDATED CONTACT SECTION -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Get In <span>Touch</span>
+            </h2>
+
+            <div class="contact-content">
+
+                <p class="contact-intro">
+                    Thank you for visiting my portfolio!
+                    I welcome opportunities to connect, share
+                    knowledge and explore technology.
+                    You can find my programming practice,
+                    academic work and learning activities
+                    on my GitHub profile.
+                </p>
+
+                <div class="contact-card">
+
+                    <div class="github-icon">
+                        &lt;/&gt;
+                    </div>
+
+                    <h3>Connect With Me on GitHub</h3>
+
+                    <p>
+                        Explore my repositories, programming
+                        solutions and academic learning journey.
+                    </p>
+
+                    <a href="https://github.com/Sanjeevini-Sindagi"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="github-btn">
+
+                        Visit My GitHub Profile ↗
+
+                    </a>
+
+                    <span class="github-username">
+                        github.com/Sanjeevini-Sindagi
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © <span id="year"></span>
+            <span>Sanjeevini Sindagi</span>.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Aspiring Cybersecurity Architect | B.Tech CSE
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menu-toggle");
+
+        const navLinks = document.getElementById("nav-links");
+
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.innerHTML = isOpen ? "✕" : "☰";
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A LINK
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.innerHTML = "☰";
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+
+        // SCROLL REVEAL ANIMATION
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("show");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.15
+        });
+
+
+        document.querySelectorAll(".reveal").forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+
+        // AUTOMATIC COPYRIGHT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // ACTIVE NAVIGATION LINK
+
+        const sections = document.querySelectorAll("section");
+
+        const navItems = document.querySelectorAll(".nav-links a");
+
+        window.addEventListener("scroll", function () {
+
+            let current = "";
+
+            sections.forEach(section => {
+
+                const sectionTop = section.offsetTop - 120;
+
+                if (window.scrollY >= sectionTop) {
+
+                    current = section.getAttribute("id");
+
+                }
+
+            });
+
+            navItems.forEach(link => {
+
+                link.classList.remove("active");
+
+                if (link.getAttribute("href") === "#" + current) {
+
+                    link.classList.add("active");
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
